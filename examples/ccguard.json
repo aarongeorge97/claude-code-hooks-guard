@@ -1,0 +1,4 @@
+{
+  "disable": [],
+  "protected_branches": ["main", "master", "production", "release"]
+}

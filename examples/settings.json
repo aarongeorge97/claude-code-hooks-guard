@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit|mcp__.*",
+        "hooks": [
+          { "type": "command", "command": "python3 /absolute/path/to/claude-code-hooks-guard/ccguard/guard.py" }
+        ]
+      }
+    ]
+  }
+}
