@@ -1,0 +1,10 @@
+{
+  "name": "ccguard",
+  "version": "0.2.0",
+  "description": "PreToolUse guard: denies dangerous tool calls (production deploys, force-pushes, secrets in commands, pipe-to-shell) and asks a human about risky ones. Dependency-free Python.",
+  "author": { "name": "Aaron George", "url": "https://github.com/aarongeorge97" },
+  "homepage": "https://github.com/aarongeorge97/claude-code-hooks-guard",
+  "repository": "https://github.com/aarongeorge97/claude-code-hooks-guard",
+  "license": "MIT",
+  "keywords": ["hooks", "safety", "guardrails", "pretooluse"]
+}

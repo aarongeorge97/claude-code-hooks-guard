@@ -1,0 +1,16 @@
+{
+  "name": "aarongeorge97",
+  "owner": {
+    "name": "Aaron George"
+  },
+  "metadata": {
+    "description": "Small, tested safety tools for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "ccguard",
+      "source": "./",
+      "description": "PreToolUse guard for Claude Code: deny the dangerous calls, ask a human about the risky ones."
+    }
+  ]
+}

@@ -18,8 +18,13 @@ import re
 import sys
 import time
 
-from . import rules as R
-from .shell import Unparseable, parse
+if __package__:
+    from . import rules as R
+    from .shell import Unparseable, parse
+else:   # run by file path, which is how a hook command invokes it: there is no parent package yet
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from ccguard import rules as R
+    from ccguard.shell import Unparseable, parse
 
 FILE_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
 

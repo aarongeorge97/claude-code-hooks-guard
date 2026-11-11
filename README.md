@@ -1,5 +1,7 @@
 # claude-code-hooks-guard
 
+[![ci](https://github.com/aarongeorge97/claude-code-hooks-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/aarongeorge97/claude-code-hooks-guard/actions/workflows/ci.yml)
+
 **A `PreToolUse` hook for [Claude Code](https://docs.claude.com/en/docs/claude-code) that blocks the dangerous calls, asks a human about the risky ones, and stays out of the way for the rest.**
 
 Instructions in a prompt or a `CLAUDE.md` are advice. A hook is code that runs before the tool does. This guard is the second kind: Claude can be told "never deploy to production" and still get it wrong; it cannot get past a hook that refuses.
@@ -17,11 +19,16 @@ When it denies, the reason goes back to Claude, which usually changes course on 
 
 ## Install
 
-```bash
-git clone https://github.com/aarongeorge97/claude-code-hooks-guard
+**As a plugin (recommended).** In Claude Code:
+
+```
+/plugin marketplace add aarongeorge97/claude-code-hooks-guard
+/plugin install ccguard@aarongeorge97
 ```
 
-Add the hook to `.claude/settings.json` (project) or `~/.claude/settings.json` (everywhere), using the absolute path to `guard.py`:
+The plugin registers the hook for you (`hooks/hooks.json`). It needs `python3` on your `PATH` and nothing else.
+
+**By hand.** Clone the repo and add the hook to `.claude/settings.json` (project) or `~/.claude/settings.json` (everywhere), using the absolute path to `guard.py`:
 
 ```json
 {
@@ -29,12 +36,16 @@ Add the hook to `.claude/settings.json` (project) or `~/.claude/settings.json` (
     "PreToolUse": [
       {
         "matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit|mcp__.*",
-        "hooks": [{ "type": "command", "command": "python3 /absolute/path/to/claude-code-hooks-guard/ccguard/guard.py" }]
+        "hooks": [
+          { "type": "command", "command": "python3 /absolute/path/to/claude-code-hooks-guard/ccguard/guard.py" }
+        ]
       }
     ]
   }
 }
 ```
+
+> **0.1.0 did not work as installed.** Run by file path, as above, it crashed on a relative import and exited 1. Claude Code treats that as a non-blocking hook error, so the guard was silently off, while all 39 unit tests passed because they imported the package. 0.2.0 fixes it, and `tests/test_install.py` now runs the exact commands from this README, the example settings and the plugin manifest, from an unrelated directory.
 
 See [`examples/`](examples). Optional environment variables: `CCGUARD_LOG` (append blocked/asked calls to a JSONL file) and `CCGUARD_CONFIG` (JSON: `disable`, `protected_branches`, `temp_roots`).
 
@@ -86,11 +97,13 @@ Use it alongside real permissions, a sandbox and least-privilege credentials, no
 python3 -m unittest discover -s tests -t .
 ```
 
-39 tests asserting 190+ allow/ask/deny decisions, plus subprocess tests of the real stdin/stdout protocol (including malformed input and the audit log).
+50 tests: 190+ allow/ask/deny decisions, subprocess tests of the real stdin/stdout protocol (including malformed input and the audit log), and install tests that run each documented hook command by file path, including from a plugin root with a space in it.
 
 How I checked the tests: I red-teamed the guard with about 45 obfuscated variants. That found real bypasses (`git -C repo push --force`, `sh <(curl …)`, `npx vercel --prod`, `curl … | tee x | sh`, `find / -delete`), which are fixed and now regression tests. Then I injected eight bugs into a copy (fail open on error, allow unparseable commands, leak secrets into the audit log, ignore redirect targets, miss `git --force`, allow writing `.env`, skip symlink resolution, treat single quotes as non-literal) and confirmed every one is caught.
 
-Verified: behaviour on the hook JSON shape that Claude Code documents for `PreToolUse`, on Python 3.9, 3.13 and 3.14. **Not verified:** running inside a live Claude Code session. Check your version's hooks documentation if the response format has changed.
+For 0.2.0 I injected six more into the install path (the original relative-import bug, an unquoted plugin path, a hook pointing at a missing file, a matcher that drifts between the plugin and the example, a version mismatch, and failing open on a guard error). All six are caught. The plugin and marketplace manifests pass `claude plugin validate`.
+
+Verified: behaviour on the hook JSON shape that Claude Code documents for `PreToolUse`, on Python 3.9, 3.13 and 3.14 locally; CI runs 3.10 and 3.13. **Not verified:** running inside a live Claude Code session. Check your version's hooks documentation if the response format has changed.
 
 ## Related
 
