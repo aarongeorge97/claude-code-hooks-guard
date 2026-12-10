@@ -1,14 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" width="1100" height="300" role="img" aria-labelledby="t d">
 <title id="t">How ccguard decides a tool call</title><desc id="d">Claude Code sends the PreToolUse payload; the shell parser splits compound commands; rules return allow, ask or deny; unparseable input asks a human.</desc>
 <style>
-.bg{fill:#fff}.box{fill:#f4faf6;stroke:#cfe3d6;stroke-width:1.5}.deny{fill:#fff1ee;stroke:#ffb4a8}.ok{fill:#effbe0;stroke:#b5e27a}
-.t{font:700 15px -apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;fill:#0f2a1d}
-.s{font:500 12px -apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;fill:#4b5f54}
-.k{font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.2px;fill:#1f7a4d}
-.ln{fill:none;stroke:#1f7a4d;stroke-width:2;stroke-dasharray:6 7;animation:f 1.4s linear infinite}
-.lr{fill:none;stroke:#ff6b57;stroke-width:2;stroke-dasharray:4 7;animation:f 1.8s linear infinite}
+.bg{fill:#fff}.box{fill:#faf8f4;stroke:#e6dccb;stroke-width:1.5}.deny{fill:#fff1ee;stroke:#ffb4a8}.ok{fill:#f6f0e6;stroke:#cdb58a}
+.t{font:700 15px -apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;fill:#1b1b1b}
+.s{font:500 12px -apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;fill:#6b6b6b}
+.k{font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.2px;fill:#8a6d3b}
+.ln{fill:none;stroke:#8a6d3b;stroke-width:2;stroke-dasharray:6 7;animation:f 1.4s linear infinite}
+.lr{fill:none;stroke:#b4493a;stroke-width:2;stroke-dasharray:4 7;animation:f 1.8s linear infinite}
 @keyframes f{to{stroke-dashoffset:-26}}
-@media (prefers-color-scheme:dark){.bg{fill:#0d1117}.box{fill:#111c16;stroke:#21402f}.deny{fill:#2a1512;stroke:#7a3328}.ok{fill:#16240c;stroke:#4d6b22}.t{fill:#e6f2ea}.s{fill:#9fb3a8}.k{fill:#7fd19f}}
 @media (prefers-reduced-motion:reduce){.ln,.lr{animation:none}}
 </style>
 <rect class="bg" width="1100" height="300" rx="16"/>
