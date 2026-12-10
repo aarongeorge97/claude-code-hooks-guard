@@ -1,0 +1,12 @@
+# Lint rules enforced in CI (https://github.com/astral-sh/ruff).
+target-version = "py310"
+line-length = 140
+
+[lint]
+# pyflakes, core pycodestyle errors, bugbear, pyupgrade, simplify, import order,
+# and pylint errors (including invisible or bidi characters hidden in source).
+select = ["E4", "E7", "E9", "F", "B", "UP", "SIM", "I", "PLE"]
+
+[lint.per-file-ignores]
+# The tokenizer keeps each "consume and advance" step on one line on purpose.
+"ccguard/shell.py" = ["E702"]

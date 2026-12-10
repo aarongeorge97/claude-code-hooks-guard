@@ -1,6 +1,6 @@
 # claude-code-hooks-guard
 
-[![ci](https://github.com/aarongeorge97/claude-code-hooks-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/aarongeorge97/claude-code-hooks-guard/actions/workflows/ci.yml)
+[![ci](https://github.com/aarongeorge97/claude-code-hooks-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/aarongeorge97/claude-code-hooks-guard/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/aarongeorge97/claude-code-hooks-guard/badge)](https://scorecard.dev/viewer/?uri=github.com/aarongeorge97/claude-code-hooks-guard) [![codeql](https://github.com/aarongeorge97/claude-code-hooks-guard/actions/workflows/codeql.yml/badge.svg)](https://github.com/aarongeorge97/claude-code-hooks-guard/actions/workflows/codeql.yml)
 
 **A `PreToolUse` hook for [Claude Code](https://docs.claude.com/en/docs/claude-code) that blocks the dangerous calls, asks a human about the risky ones, and stays out of the way for the rest.**
 

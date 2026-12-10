@@ -1,0 +1,14 @@
+LICENSE
+README.md
+pyproject.toml
+ccguard/__init__.py
+ccguard/__main__.py
+ccguard/guard.py
+ccguard/rules.py
+ccguard/shell.py
+ccguard.egg-info/PKG-INFO
+ccguard.egg-info/SOURCES.txt
+ccguard.egg-info/dependency_links.txt
+ccguard.egg-info/top_level.txt
+tests/test_guard.py
+tests/test_install.py

@@ -197,7 +197,7 @@ def parse(command: str, depth: int = 0) -> list[Cmd]:
         try:
             words = shlex.split(text, posix=True)
         except ValueError as e:
-            raise Unparseable(str(e))
+            raise Unparseable(str(e)) from e
         words, targets = _redirects(words)
         if words and os.path.basename(words[0]) == "env" and len(words) == 1:
             cmds.append(Cmd(["env"], sep))   # a bare `env` dumps the environment

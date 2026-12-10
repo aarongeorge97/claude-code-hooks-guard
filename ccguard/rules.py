@@ -12,7 +12,7 @@ import tempfile
 from dataclasses import dataclass
 from urllib.parse import urlparse
 
-from .shell import Cmd, SHELLS
+from .shell import SHELLS, Cmd
 
 DENY, ASK, ALLOW = "deny", "ask", "allow"
 _RANK = {ALLOW: 0, ASK: 1, DENY: 2}
@@ -24,7 +24,7 @@ class Decision:
     reason: str = ""
     rule: str = ""
 
-    def stronger_than(self, other: "Decision") -> bool:
+    def stronger_than(self, other: Decision) -> bool:
         return _RANK[self.action] > _RANK[other.action]
 
 
@@ -247,7 +247,7 @@ BASH_RULES = (rm_rf_root, find_delete, git_rules, deploy_publish, outbound_messa
 SHELL_RC = {".zshrc", ".bashrc", ".bash_profile", ".profile", ".zprofile", ".zshenv", ".zlogin"}
 
 
-def path_decision(raw: str, cwd: str | None, ctx) -> "Decision | None":
+def path_decision(raw: str, cwd: str | None, ctx) -> Decision | None:
     """Decision for WRITING to `raw`."""
     if raw in ("/dev/null", "/dev/stdout", "/dev/stderr", "/dev/tty"):
         return NO_OPINION
@@ -285,7 +285,7 @@ SECRET_VALUE = re.compile(
     r"|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----")
 
 
-def content_secret(text: str) -> "Decision | None":
+def content_secret(text: str) -> Decision | None:
     m = SECRET_VALUE.search(text or "")
     if m:
         v = m.group(0)
@@ -296,7 +296,7 @@ def content_secret(text: str) -> "Decision | None":
 MCP_RISKY = re.compile(r"(^|__)(send|reply|forward|delete|trash|remove|share|publish|post|transfer|pay|merge|invite|respond|cancel)(_|$)", re.I)
 
 
-def mcp_decision(tool: str, ctx) -> "Decision | None":
+def mcp_decision(tool: str, ctx) -> Decision | None:
     if tool.startswith("mcp__") and MCP_RISKY.search(tool.split("__", 2)[-1] if tool.count("__") >= 2 else tool):
         return Decision(ASK, f"`{tool}` acts on the outside world (sends, deletes or shares); needs a human yes", "mcp-outward")
     return NO_OPINION
