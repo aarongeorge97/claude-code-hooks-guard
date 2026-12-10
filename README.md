@@ -4,6 +4,8 @@
 
 **A `PreToolUse` hook for [Claude Code](https://docs.claude.com/en/docs/claude-code) that blocks the dangerous calls, asks a human about the risky ones, and stays out of the way for the rest.**
 
+<p align="center"><img src="docs/how-it-works.svg" alt="Claude Code sends the PreToolUse payload; the shell parser splits compound commands; rules return allow, ask or deny; unparseable input asks a human." width="100%"></p>
+
 Instructions in a prompt or a `CLAUDE.md` are advice. A hook is code that runs before the tool does. This guard is the second kind: Claude can be told "never deploy to production" and still get it wrong; it cannot get past a hook that refuses.
 
 Python 3.9+, standard library only, ~650 lines.
